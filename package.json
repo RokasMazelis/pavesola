@@ -1,0 +1,70 @@
+{
+  "name": "pavesola",
+  "version": "0.1.0",
+  "private": true,
+  "homepage": "/product-details",
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@mui/material": "^6.4.0",
+    "@react-three/drei": "^10.0.0",
+    "@react-three/fiber": "^9.0.4",
+    "@testing-library/jest-dom": "^5.17.0",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/user-event": "^13.5.0",
+    "@types/jest": "^27.5.2",
+    "@types/node": "^16.18.124",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "ajv": "^8.13.0",
+    "ajv-keywords": "^5.1.0",
+    "axios": "^1.7.9",
+    "embla-carousel": "^8.5.2",
+    "embla-carousel-auto-height": "^8.5.2",
+    "embla-carousel-react": "^8.5.2",
+    "icons-material": "^0.0.1-security",
+    "leva": "^0.10.0",
+    "react": "^19.0.0",
+    "react-18-image-lightbox": "^5.1.4",
+    "react-dom": "^19.0.0",
+    "react-icons": "^5.4.0",
+    "react-query": "^3.39.3",
+    "react-router-dom": "^7.1.3",
+    "react-scripts": "5.0.1",
+    "sass": "^1.83.4",
+    "simple-react-lightbox": "3.6.9-0",
+    "swiper": "^11.2.3",
+    "three": "^0.173.0",
+    "typescript": "^4.9.5",
+    "web-vitals": "^2.1.4"
+  },
+  "scripts": {
+    "start": "craco start",
+    "build": "craco build",
+    "test": "craco test"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "@craco/craco": "^7.1.0",
+    "@types/simple-react-lightbox": "^3.6.7",
+    "@types/three": "^0.173.0",
+    "process": "^0.11.10"
+  }
+}

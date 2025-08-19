@@ -1,0 +1,378 @@
+.option {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.option > .price {
+  font-size: 14px;
+  padding-left: 12px;
+}
+
+.text-option {
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-surface-border);
+  padding: 12px 20px;
+  margin-bottom: 12px;
+  border-radius: 25px;
+  width: 100%;
+  box-sizing: border-box;
+  text-transform: capitalize;
+  transition: all .25s ease-in-out;
+}
+.text-option > span:first-child {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.text-option.active {
+  border-color: var(--theme-primary);
+  box-shadow: 0 0 0 2px var(--theme-primary);
+  font-weight: 500;
+}
+.numeric-option {
+  width: 75px;
+  height: 75px;
+  padding: 8px;
+  margin-right: 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: var(--theme-surface);;
+  border: 2px solid var(--theme-surface-border);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.numeric-option.active {
+  border: 2px solid var(--theme-primary);
+}
+.numeric-option > img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.wall-option {
+  width: 75px;
+  height: 75px;
+  padding: 8px;
+  margin-right: 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: var(--theme-surface);;
+  border: 2px solid var(--theme-surface-border);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wall-option.active {
+  border: 2px solid var(--theme-primary);
+}
+.wall-option > img {
+  max-width: 100%;
+  max-height: 100%;
+}
+.image-option {
+  width: 75px;
+  height: 75px;
+  padding: 8px;
+  margin-right: 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: var(--theme-surface);;
+  border: 2px solid var(--theme-surface-border);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.image-option.active {
+  border: 2px solid var(--theme-primary);
+}
+.image-option > img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.color-option {
+  width: 48px;
+  height: 48px;
+  padding: 4px;
+  margin-right: 0px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: transparent;
+  box-sizing: border-box;
+}
+.color-option.active {
+  border: 2px solid var(--theme-primary);
+}
+.color-option > div {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid var(--theme-border);
+  box-sizing: border-box;
+}
+.color-option > div.white {
+  background: white;
+}
+@mixin gradient-for($color) {
+  background: linear-gradient(
+                  to bottom right,
+                  white 0%,
+                  lighten($color, 10%) 20%,
+                  lighten($color, 5%) 40%,
+                  $color 50%,
+                  darken($color, 5%) 60%,
+                  darken($color, 10%) 80%,
+                  black 100%
+  );
+}
+
+@function sanitize($color) {
+  $colorStr: inspect($color);
+  @if str-slice($colorStr, 1, 1) == "#" {
+    @return str-slice($colorStr, 2);
+  }
+  @return $colorStr;
+}
+
+$allowed-colors: (
+        "Cream White": #F1F0EA,
+        "Grey Aluminium": #999999,
+        "Anthracite Mettalic": #383E42,
+        "Structural Black": #0E0E10,
+        "Colour Brown": #924522,
+        "Cream White (RAL 9010)": #F4F4F4,
+        "White / White 112": #FFFFFF,
+        "Grey / Light Grey 877": #B0B0B0,
+        "Cream / Cream 272": #F5F5DC,
+        "Grey / Cream 878": #C0C0B0,
+        "Bordeaux / Cream 444": #7A1E1E,
+        "Anthracite / Cream 815": #3C3F41,
+        "Taupe / Cream 819": #8B715E,
+        "Green / Cream 632": #2E593F,
+        "Anthracite / Anthracite 822": #3C3F41,
+        "Black / Black 904": #000000
+);
+.color-option > div.hex-9B7C66 {
+  background: url('../../../public/wood_varnish.jpg') no-repeat center center;
+  background-size: cover;
+}
+.color-option > div.hex-515254 {
+  background: url('../../../public/zip_screener_fabric/Colour_001001_1_515254.jpg') no-repeat center center;
+  background-size: cover;
+}
+
+.color-option > div.hex-444846 {
+  background: url('../../../public/zip_screener_fabric/Colour_001001_5_444846.jpg') no-repeat center center;
+  background-size: cover;
+}
+
+.color-option > div.hex-302f34 {
+  background: url('../../../public/zip_screener_fabric/Colour_001010_1_302f34.jpg') no-repeat center center;
+  background-size: cover;
+}
+
+.color-option > div.hex-353532 {
+  background: url('../../../public/zip_screener_fabric/Colour_001010_5_353532.jpg') no-repeat center center;
+  background-size: cover;
+}
+
+.color-option > div.hex-e2e3d9 {
+  background: url('../../../public/zip_screener_fabric/Colour_002002_1_e2e3d9.jpg') no-repeat center center;
+  background-size: cover;
+}
+
+.color-option > div.hex-dedfd5 {
+  background: url('../../../public/zip_screener_fabric/Colour_002002_5_dedfd5.jpg') no-repeat center center;
+  background-size: cover;
+}
+
+.color-option > div.hex-a89675 {
+  background: url('../../../public/zip_screener_fabric/Colour_003003_5_a89675.jpg') no-repeat center center;
+  background-size: cover;
+}
+
+.color-option > div.hex-aca89d {
+  background: url('../../../public/zip_screener_fabric/Colour_007007_1_aca89d.jpg') no-repeat center center;
+  background-size: cover;
+}
+
+.color-option > div.hex-99978b {
+  background: url('../../../public/zip_screener_fabric/Colour_007007_5_99978b.jpg') no-repeat center center;
+  background-size: cover;
+}
+
+.color-option > div.hex-bcbaa9 {
+  background: url('../../../public/zip_screener_fabric/Colour_008007_5_bcbaa9.jpg') no-repeat center center;
+  background-size: cover;
+}
+
+.color-option > div.hex-dac9ab {
+  background: url('../../../public/zip_screener_fabric/Colour_008008_1_dac9ab.jpg') no-repeat center center;
+  background-size: cover;
+}
+
+.color-option > div.hex-c8b697 {
+  background: url('../../../public/zip_screener_fabric/Colour_008008_5_c8b697.jpg') no-repeat center center;
+  background-size: cover;
+}
+
+.color-option > div.hex-221d1e {
+  background: url('../../../public/zip_screener_fabric/Colour_010010_1_221d1e.jpg') no-repeat center center;
+  background-size: cover;
+}
+
+.color-option > div.hex-08030c {
+  background: url('../../../public/zip_screener_fabric/Colour_010010_5_08030c.jpg') no-repeat center center;
+  background-size: cover;
+}
+
+.color-option > div.hex-dbddcd {
+  background: url('../../../public/zip_screener_fabric/Colour_010011_5_dbddcd.jpg') no-repeat center center;
+  background-size: cover;
+}
+
+.color-option > div.hex-201810 {
+  background: url('../../../public/zip_screener_fabric/Colour_011011_5_201810.jpg') no-repeat center center;
+  background-size: cover;
+}
+
+.color-option > div.hex-726d62 {
+  background: url('../../../public/zip_screener_fabric/Colour_033033_5_726d62.jpg') no-repeat center center;
+  background-size: cover;
+}
+
+@each $name, $color in $allowed-colors {
+  .color-option > div.hex-#{sanitize($color)} {
+    @include gradient-for($color);
+  }
+}
+
+
+.color-option > div.black {
+  background: linear-gradient(
+    to bottom right,
+    hsl(0, 0%, 100%) 0%,
+    hsl(0, 0%, 98.73%) 0.3%,
+    hsl(0, 0%, 95.14%) 1.4%,
+    hsl(0, 0%, 89.6%) 3.2%,
+    hsl(0, 0%, 82.46%) 5.8%,
+    hsl(0, 0%, 74.07%) 9.3%,
+    hsl(0, 0%, 64.8%) 13.6%,
+    hsl(0, 0%, 54.99%) 18.9%,
+    hsl(0, 0%, 45.01%) 25.1%,
+    hsl(0, 0%, 35.2%) 32.4%,
+    hsl(0, 0%, 25.93%) 40.7%,
+    hsl(0, 0%, 17.54%) 50.2%,
+    hsl(0, 0%, 10.4%) 60.8%,
+    hsl(0, 0%, 4.86%) 72.6%,
+    hsl(0, 0%, 1.27%) 85.7%,
+    hsl(0, 0%, 0%) 100%
+  );
+}
+.color-option > div.silver {
+  background: linear-gradient(
+    to bottom right,
+    hsl(0, 0%, 100%) 0%,
+    hsl(208.97, 6.61%, 98.9%) 0.3%,
+    hsl(208.97, 6.61%, 95.82%) 1.4%,
+    hsl(208.97, 6.61%, 91.05%) 3.2%,
+    hsl(208.97, 6.61%, 84.9%) 5.8%,
+    hsl(208.97, 6.61%, 77.68%) 9.3%,
+    hsl(208.97, 6.61%, 69.7%) 13.6%,
+    hsl(208.97, 6.61%, 61.26%) 18.9%,
+    hsl(208.97, 6.61%, 52.66%) 25.1%,
+    hsl(208.97, 8.33%, 44.22%) 32.4%,
+    hsl(208.97, 11.62%, 36.24%) 40.7%,
+    hsl(208.97, 16.16%, 29.02%) 50.2%,
+    hsl(208.97, 22.27%, 22.87%) 60.8%,
+    hsl(208.97, 29.88%, 18.1%) 72.6%,
+    hsl(208.97, 37.38%, 15.02%) 85.7%,
+    hsl(208.97, 40.85%, 13.92%) 100%
+  );
+}
+.color-option > div.blue {
+  background: linear-gradient(
+    to bottom right,
+    hsl(0, 0%, 100%) 0%,
+    hsl(222.86, 49.12%, 99.15%) 0.3%,
+    hsl(222.86, 49.12%, 96.74%) 1.4%,
+    hsl(222.86, 49.12%, 93.03%) 3.2%,
+    hsl(222.86, 49.12%, 88.24%) 5.8%,
+    hsl(222.86, 49.12%, 82.61%) 9.3%,
+    hsl(222.86, 49.12%, 76.4%) 13.6%,
+    hsl(222.86, 49.12%, 69.82%) 18.9%,
+    hsl(222.86, 49.12%, 63.12%) 25.1%,
+    hsl(222.86, 49.12%, 56.55%) 32.4%,
+    hsl(222.86, 49.12%, 50.33%) 40.7%,
+    hsl(222.86, 60.76%, 44.7%) 50.2%,
+    hsl(222.86, 73.94%, 39.92%) 60.8%,
+    hsl(222.86, 86.58%, 36.2%) 72.6%,
+    hsl(222.86, 96.23%, 33.8%) 85.7%,
+    hsl(222.86, 100%, 32.94%) 100%
+  );
+}
+.color-option > div.red {
+  background: linear-gradient(
+    to bottom right,
+    hsl(0, 0%, 100%) 0%,
+    hsl(0, 54.9%, 99.24%) 0.3%,
+    hsl(0, 54.9%, 97.08%) 1.4%,
+    hsl(0, 54.9%, 93.76%) 3.2%,
+    hsl(0, 54.9%, 89.48%) 5.8%,
+    hsl(0, 54.9%, 84.44%) 9.3%,
+    hsl(0, 54.9%, 78.88%) 13.6%,
+    hsl(0, 54.9%, 73%) 18.9%,
+    hsl(0, 54.9%, 67%) 25.1%,
+    hsl(0, 54.9%, 61.12%) 32.4%,
+    hsl(0, 54.9%, 55.56%) 40.7%,
+    hsl(0, 54.9%, 50.52%) 50.2%,
+    hsl(0, 63.83%, 46.24%) 60.8%,
+    hsl(0, 73.03%, 42.92%) 72.6%,
+    hsl(0, 79.78%, 40.76%) 85.7%,
+    hsl(0, 82.35%, 40%) 100%
+  );
+}
+.option{
+  img{
+    user-drag: none;
+    -webkit-user-drag: none;
+    user-select: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+  }
+}
+@media(min-width: 576px) {
+  .color-option {
+    width: 65px;
+    height: 65px;
+  }
+  .image-option {
+    width: 100px;
+    height: 100px;
+  }
+  .numeric-option {
+    width: 100px;
+    height: 100px;
+  }
+  .wall-option {
+    width: 100px;
+    height: 100px;
+  }
+}
+@media(min-width: 992px) {
+  .text-option {
+    max-width: 300px;
+  }
+}
+.from-price{
+  text-transform: uppercase;
+  font-size: .7rem;
+
+}

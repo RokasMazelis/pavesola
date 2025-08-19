@@ -1,0 +1,10 @@
+.wall-attr-container.image {
+  width: min-content;
+  display: inline-flex;
+}
+
+.wall-attr-group {
+  width: 100%;
+}
+
+/*# sourceMappingURL=WallSelector.css.map */
